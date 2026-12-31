@@ -13,7 +13,7 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 
 "Previous best" is the value on the [Covering Repository](https://www.coveringrepository.com/) on 31 December 2026. For all six it equals the value in the final release of Dan Gordon's [La Jolla Covering Repository](https://doi.org/10.5281/zenodo.24119701).
 
-These are upper bounds only. We do not claim that any of them is optimal. We also checked public GitHub repositories of recent covering results and found nothing smaller, but that check was not exhaustive. If you know of an earlier or better design, please open an issue.
+These are upper bounds only. We do not claim that any of them is optimal. We also checked public GitHub repositories of recent covering results and found nothing smaller, but that check was not exhaustive. In particular, we could not download [Zenodo record 25625788](https://zenodo.org/records/25625788), which lists 21 improved coverings, so we have not compared against it. If you know of an earlier or better design, please open an issue.
 
 ## Check the designs
 
