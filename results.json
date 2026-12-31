@@ -1,0 +1,82 @@
+{
+  "claim": "For each entry, file lists `blocks` k-subsets of {1..v} such that every t-subset of {1..v} lies in at least one of them. Hence C(v,k,t) <= blocks.",
+  "previous_best_source": "https://www.coveringrepository.com/ as read on 2026-12-31",
+  "designs": [
+    {
+      "v": 15,
+      "k": 5,
+      "t": 4,
+      "blocks": 291,
+      "previous_best": 294,
+      "schonheim_lower_bound": 273,
+      "file": "designs/15_5_4_291.txt",
+      "sha256": "5fed16116a569dd4a5d3860293fa9cdaf6014f968dfab6d13bc8643b26eb82d5",
+      "method": "prescribed symmetry",
+      "group_order": 3,
+      "symmetry_file": "symmetries/15_5_4.txt"
+    },
+    {
+      "v": 20,
+      "k": 5,
+      "t": 3,
+      "blocks": 130,
+      "previous_best": 133,
+      "schonheim_lower_bound": 116,
+      "file": "designs/20_5_3_130.txt",
+      "sha256": "149fb10b2e65c5c4c08cf243ab7b951880fe3d4076a3ffc77e44cfd33b281b05",
+      "method": "prescribed symmetry",
+      "group_order": 5,
+      "symmetry_file": "symmetries/20_5_3.txt"
+    },
+    {
+      "v": 22,
+      "k": 8,
+      "t": 4,
+      "blocks": 147,
+      "previous_best": 152,
+      "schonheim_lower_bound": 116,
+      "file": "designs/22_8_4_147.txt",
+      "sha256": "15bf7d83f93289ca859ecaead9db658173647ece422320a611e04b33502f996e",
+      "method": "prescribed symmetry",
+      "group_order": 12,
+      "symmetry_file": "symmetries/22_8_4.txt"
+    },
+    {
+      "v": 22,
+      "k": 14,
+      "t": 5,
+      "blocks": 31,
+      "previous_best": 33,
+      "schonheim_lower_bound": 19,
+      "file": "designs/22_14_5_31.txt",
+      "sha256": "c091b604c619b4fa6bd709dc7c1264eb90a23d8ccc065794aa199e8b4eae9d33",
+      "method": "weighted points",
+      "class_sizes": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "v": 33,
+      "k": 6,
+      "t": 4,
+      "blocks": 3248,
+      "previous_best": 3310,
+      "schonheim_lower_bound": 2750,
+      "file": "designs/33_6_4_3248.txt",
+      "sha256": "f931c0f57a603e77aab796b6abab2272ffa049de1a0a93b8bdd804fc8ee1dde6",
+      "method": "prescribed symmetry",
+      "group_order": 224,
+      "symmetry_file": "symmetries/33_6_4.txt"
+    },
+    {
+      "v": 39,
+      "k": 25,
+      "t": 5,
+      "blocks": 32,
+      "previous_best": 33,
+      "schonheim_lower_bound": 19,
+      "file": "designs/39_25_5_32.txt",
+      "sha256": "bdfd9365c168a6d303d2e05c5c01f2f67dacfbfd246e52e4f3dcd8ba49b625fd",
+      "method": "weighted points",
+      "class_sizes": [4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2]
+    }
+  ]
+}

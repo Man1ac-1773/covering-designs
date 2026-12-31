@@ -13,15 +13,43 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 
 "Previous best" is the value on the [Covering Repository](https://www.coveringrepository.com/) on 31 December 2026. For all six it equals the value in the final release of Dan Gordon's [La Jolla Covering Repository](https://doi.org/10.5281/zenodo.24119701).
 
-These are upper bounds only. We do not claim that any of them is optimal. We also checked public GitHub repositories of recent covering results and found nothing smaller, but that check was not exhaustive. In particular, we could not download [Zenodo record 25625788](https://zenodo.org/records/25625788), which lists 21 improved coverings, so we have not compared against it. If you know of an earlier or better design, please open an issue.
+These are upper bounds only. We do not claim that any of them is optimal.
 
 ## Check the designs
 
 ```
+git clone https://github.com/Man1ac-1773/covering-designs
+cd covering-designs
 ./verify_all.sh
 ```
 
-This needs only Python 3. Each file in `designs/` is named `v_k_t_blocks.txt` and has one block per line, with points numbered from 1. `src/verify.py` lists every t-subset of every block and confirms that all of them appear. It shares no code with the search programs.
+This takes a few seconds and needs only Python 3. If `g++` is installed, it also runs a second checker that works the opposite way round. The last line should be `ALL CHECKS THAT RAN PASSED`, with exit status 0. GitHub runs the same checks on every push.
+
+A valid design is itself the proof of an upper bound, so checking the six files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
+
+## Files
+
+| Path | Contents |
+|---|---|
+| `results.json` | The claims in machine-readable form: parameters, block counts, previous values, methods, file checksums |
+| `designs/v_k_t_blocks.txt` | The designs. One block per line, points numbered from 1, separated by spaces |
+| `docs/PROOF.md` | What is claimed, why the check proves it, and what is not claimed |
+| `verify_all.sh` | Runs every check |
+| `test_checkers.sh` | Confirms that the checkers reject broken designs |
+| `src/verify.py`, `src/verify2.cpp` | Two independent checkers |
+| `src/structure.py` | Checks the symmetry and point classes described below |
+| `symmetries/` | Generators of each symmetry group: images of points 0 to v-1, with generators separated by `:`. Subtract 1 from the points in `designs/` to match |
+| `src/orbit.cpp`, `src/blob.cpp` | The search programs |
+
+## What we compared against
+
+All on 31 December 2026:
+
+- the full table of the Covering Repository, and its list of recent improvements;
+- the final La Jolla release;
+- the covering designs in the GitHub and Zenodo links on Dan Gordon's [AI Results](https://dmgordon.org/AI_Results/) page, and in other public GitHub repositories of covering records that we could find.
+
+None had a design as small as these for the six sizes. The search was not exhaustive: some very large files were not opened, and unpublished work is invisible to us. If you know of an earlier or better design, please open an issue.
 
 ## How they were found
 
@@ -60,3 +88,7 @@ The search is random, so a run can stop slightly above the numbers in the table.
 ## Note on AI
 
 These designs were found with AI-assisted search and checked by an independent program. They have not been peer reviewed.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The designs, `results.json`, `symmetries/` and the documentation are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt): you may reuse them with credit to this repository.
