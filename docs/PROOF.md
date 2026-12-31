@@ -1,10 +1,10 @@
-# Proof of the six bounds
+# Proof of the seven bounds
 
 ## Statement
 
 Let C(v,k,t) be the smallest number of k-element subsets ("blocks") of a v-element set such that every t-element subset lies in at least one block. Then
 
-C(15,5,4) ≤ 291, C(20,5,3) ≤ 130, C(22,8,4) ≤ 147, C(22,14,5) ≤ 31, C(33,6,4) ≤ 3248, C(39,25,5) ≤ 32.
+C(15,5,4) ≤ 291, C(20,5,3) ≤ 130, C(20,5,4) ≤ 1060, C(22,8,4) ≤ 147, C(22,14,5) ≤ 31, C(33,6,4) ≤ 3248, C(39,25,5) ≤ 32.
 
 ## What has to be shown
 
@@ -34,11 +34,11 @@ Split the points, in order, into 15 classes: sizes 2,2,2,2,2,2,2,1,1,1,1,1,1,1,1
 
 That leaves "15 choose 5" = 3003 choices of classes to check, instead of 575,757 subsets for v = 39. `src/structure.py` checks them.
 
-## A shorter check for the other four
+## A shorter check for the other five
 
 Each of these designs is unchanged by a group of permutations, listed in `symmetries/`. If a t-subset is covered, so is each of its images under the group. It is therefore enough to check one t-subset from each orbit. `src/structure.py` confirms the symmetry and the group order. The two checkers do not use this shortcut.
 
 ## What is not claimed
 
-- **Optimality.** These are upper bounds only. The Schönheim lower bounds are 273, 116, 116, 19, 2750 and 19, in the order of the statement above, and stronger lower bounds may be known.
+- **Optimality.** These are upper bounds only. The Schönheim lower bounds are 273, 116, 1028, 116, 19, 2750 and 19, in the order of the statement above, and stronger lower bounds may be known.
 - **Certain priority.** We looked for smaller published designs and found none, but such a search cannot be exhaustive. See the README for what was compared.

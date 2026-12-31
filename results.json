@@ -29,6 +29,19 @@
       "symmetry_file": "symmetries/20_5_3.txt"
     },
     {
+      "v": 20,
+      "k": 5,
+      "t": 4,
+      "blocks": 1060,
+      "previous_best": 1061,
+      "schonheim_lower_bound": 1028,
+      "file": "designs/20_5_4_1060.txt",
+      "sha256": "ac73ae4ab8faebbe600ce96ecab3f3936cf938469f16eb4a96315760e0deb3b7",
+      "method": "prescribed symmetry",
+      "group_order": 16,
+      "symmetry_file": "symmetries/20_5_4.txt"
+    },
+    {
       "v": 22,
       "k": 8,
       "t": 4,
@@ -51,7 +64,23 @@
       "file": "designs/22_14_5_31.txt",
       "sha256": "c091b604c619b4fa6bd709dc7c1264eb90a23d8ccc065794aa199e8b4eae9d33",
       "method": "weighted points",
-      "class_sizes": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+      "class_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
     },
     {
       "v": 33,
@@ -76,7 +105,23 @@
       "file": "designs/39_25_5_32.txt",
       "sha256": "bdfd9365c168a6d303d2e05c5c01f2f67dacfbfd246e52e4f3dcd8ba49b625fd",
       "method": "weighted points",
-      "class_sizes": [4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2]
+      "class_sizes": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
     }
   ]
 }
