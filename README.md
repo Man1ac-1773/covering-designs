@@ -1,6 +1,6 @@
 # New upper bounds for covering designs and covering codes
 
-This repository contains nine covering designs and six mixed covering codes. Each was smaller than the best we could find published on the dates given below. All fifteen can be checked in a few seconds with `./verify_all.sh`.
+This repository contains nine covering designs and seven mixed covering codes. Each was smaller than the best we could find published on the dates given below. All sixteen can be checked in a few seconds with `./verify_all.sh`.
 
 These are upper bounds only. We do not claim that any of them is optimal.
 
@@ -30,6 +30,7 @@ Take all words of t ternary digits (0, 1, 2) followed by b binary digits (0, 1).
 
 | Case | Words here | Previous best | Known lower bound | Previous best credited to |
 |---|---|---|---|---|
+| K(1,12,1) | **990** | 992 | 869 | Bertolo, Santisi and co-authors (2003–2009) |
 | K(2,8,1) | **228** | 232 | 187 | Östergård and Hämäläinen (1997) |
 | K(5,4,3) | **20** | 21 | 13 | Östergård and Hämäläinen (1997) |
 | K(5,5,1) | **621** | 624 | 509 | Bertolo, Östergård and Weakley (2004) |
@@ -49,7 +50,7 @@ cd covering-designs
 
 This takes a few seconds and needs only Python 3. If `g++` is installed, it also runs a second checker that works the opposite way round. The last line should be `ALL CHECKS THAT RAN PASSED`, with exit status 0. GitHub runs the same checks on every push.
 
-A valid design or code is itself the proof of an upper bound, so checking the fifteen files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
+A valid design or code is itself the proof of an upper bound, so checking the sixteen files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
 
 ## Files
 
@@ -76,12 +77,12 @@ For the designs, on 31 December 2026, and for C(14,5,4) and C(18,7,6) on 1 Janua
 - the final La Jolla release;
 - the covering designs in the GitHub and Zenodo links on Dan Gordon's [AI Results](https://dmgordon.org/AI_Results/) page, and in other public GitHub repositories of covering records that we could find.
 
-For the codes, on 1 January 2027 (for K(6,6,2), we checked the GitHub repositories on 2 January):
+For the codes, on 1 January 2027 (for K(1,12,1) and K(6,6,2), we checked the GitHub repositories on 2 January):
 
 - [Kéri's tables](https://old.sztaki.hu/~keri/codes/index.htm);
 - public GitHub repositories of covering-code results that we could find, and web searches for newer papers.
 
-On those dates, none had a design or code as small as these for the fifteen cases. We have not read the 1991, 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
+On those dates, none had a design or code as small as these for the sixteen cases. We have not read the papers credited with the earlier codes; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
 
 ## How they were found
 
@@ -102,6 +103,7 @@ On those dates, none had a design or code as small as these for the fifteen case
 
 **Covering codes.** The codes also have prescribed symmetry, here a mixture of moving coordinates and renaming digits. `src/mix.cpp` tries many random symmetry groups and runs a weighted local search on each. Coordinates are numbered from 1:
 
+- K(1,12,1), order 2: flip every binary coordinate except 3, 8, 9 and 10.
 - K(5,4,3), order 2: swap coordinates 2 and 3, 4 and 5, 6 and 7, 8 and 9.
 - K(5,5,1), order 3: add 1 modulo 3 to coordinates 1 and 2, and add 2 modulo 3 to coordinates 3, 4 and 5.
 - K(2,8,1), order 2: swap coordinates 3 and 9, 4 and 5, 6 and 10, then flip coordinates 3, 6, 7, 8, 9 and 10.
@@ -135,12 +137,13 @@ GROUP=4076159043110970438 bin/mix 2 8 1 40 1 232 out
 GROUP=1542308235403882022 bin/mix 5 4 3 40 1 21 out
 GROUP=3485636876050306548 bin/mix 5 5 1 40 1 624 out
 GROUP=5584194329465914335 bin/mix 6 6 2 60 1 513 out
-# the last three numbers raise the limit on problem size, which this larger case needs
+# the last three numbers raise the limit on problem size, which these two larger cases need
+GROUP=8654257433172985981 bin/mix 1 12 1 1200 1 992 out 4 30 8000
 GROUP=1778489149994720752 bin/mix 7 4 1 90 2 2304 out 4 30 8000
 GROUP=4577437130874155934 bin/mix 8 2 2 40 1 288 out
 ```
 
-The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries. For C(18,7,6), short runs tend to stop at 3224 or higher, so reaching 3204 may take many.
+The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries. For C(18,7,6), short runs tend to stop at 3224 or higher, so reaching 3204 may take many. For K(1,12,1), our one-minute runs stopped at 992, so 990 needs longer.
 
 ## Note on AI
 

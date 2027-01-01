@@ -122,6 +122,23 @@
   "covering_codes_previous_best_source": "Kéri, Tables for bounds on covering codes, https://old.sztaki.hu/~keri/codes/index.htm (last modified 2011-11-25), as read on 2027-01-01",
   "covering_codes": [
     {
+      "t": 1,
+      "b": 12,
+      "R": 1,
+      "words": 990,
+      "previous_best": 992,
+      "previous_best_credited_to": "Bertolo, Santisi and co-authors (2003–2009)",
+      "known_lower_bound": 869,
+      "file": "codes/1_12_1_990.txt",
+      "sha256": "3e4f4a07f5e7cc387715315e8868f96ce3aea78d09d6c805c6264ed5d40f968e",
+      "method": "prescribed symmetry",
+      "symmetry": {
+        "order": 2,
+        "moves_to": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        "symbols": ["012", "10", "01", "10", "10", "10", "10", "01", "01", "01", "10", "10", "10"]
+      }
+    },
+    {
       "t": 2,
       "b": 8,
       "R": 1,
