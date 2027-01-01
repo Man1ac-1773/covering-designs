@@ -1,6 +1,6 @@
 # New upper bounds for covering designs and covering codes
 
-This repository contains nine covering designs and four mixed covering codes. Each was smaller than the best we could find published on the dates given below. All thirteen can be checked in a few seconds with `./verify_all.sh`.
+This repository contains nine covering designs and five mixed covering codes. Each was smaller than the best we could find published on the dates given below. All fourteen can be checked in a few seconds with `./verify_all.sh`.
 
 These are upper bounds only. We do not claim that any of them is optimal.
 
@@ -33,6 +33,7 @@ Take all words of t ternary digits (0, 1, 2) followed by b binary digits (0, 1).
 | K(2,8,1) | **228** | 232 | 187 | Östergård and Hämäläinen (1997) |
 | K(5,4,3) | **20** | 21 | 13 | Östergård and Hämäläinen (1997) |
 | K(5,5,1) | **621** | 624 | 509 | Bertolo, Östergård and Weakley (2004) |
+| K(7,4,1) | **2262** | 2304 | 1864 | Östergård and Hämäläinen (1997) |
 | K(8,2,2) | **285** | 288 | 167 | Hämäläinen and Rankinen (1991) |
 
 The previous bounds and credits are from [Kéri's tables](https://old.sztaki.hu/~keri/codes/index.htm), read on 1 January 2027. Those tables were last modified in November 2011.
@@ -47,7 +48,7 @@ cd covering-designs
 
 This takes a few seconds and needs only Python 3. If `g++` is installed, it also runs a second checker that works the opposite way round. The last line should be `ALL CHECKS THAT RAN PASSED`, with exit status 0. GitHub runs the same checks on every push.
 
-A valid design or code is itself the proof of an upper bound, so checking the thirteen files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
+A valid design or code is itself the proof of an upper bound, so checking the fourteen files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
 
 ## Files
 
@@ -79,7 +80,7 @@ For the codes, all on 1 January 2027:
 - [Kéri's tables](https://old.sztaki.hu/~keri/codes/index.htm);
 - public GitHub repositories of covering-code results that we could find, and web searches for newer papers.
 
-On those dates, none had a design or code as small as these for the thirteen cases. We have not read the 1991, 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
+On those dates, none had a design or code as small as these for the fourteen cases. We have not read the 1991, 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
 
 ## How they were found
 
@@ -103,6 +104,7 @@ On those dates, none had a design or code as small as these for the thirteen cas
 - K(5,4,3), order 2: swap coordinates 2 and 3, 4 and 5, 6 and 7, 8 and 9.
 - K(5,5,1), order 3: add 1 modulo 3 to coordinates 1 and 2, and add 2 modulo 3 to coordinates 3, 4 and 5.
 - K(2,8,1), order 2: swap coordinates 3 and 9, 4 and 5, 6 and 10, then flip coordinates 3, 6, 7, 8, 9 and 10.
+- K(7,4,1), order 6: add 1 modulo 3 to coordinates 1 and 3, add 2 modulo 3 to coordinate 4, and flip coordinates 8 to 11.
 - K(8,2,2), order 15: move coordinates 1, 7, 8, 2 and 4 round in a 5-cycle and rename their digits, and add 1 or 2 modulo 3 to coordinates 3 and 5. Coordinates 6, 9 and 10 are unchanged. The exact renaming is in `results.json`.
 
 ## Run the search
@@ -130,6 +132,8 @@ bin/blob 39 25 5 4,4,3,3,3,3,3,2,2,2,2,2,2,2,2 60 1 32
 GROUP=4076159043110970438 bin/mix 2 8 1 40 1 232 out
 GROUP=1542308235403882022 bin/mix 5 4 3 40 1 21 out
 GROUP=3485636876050306548 bin/mix 5 5 1 40 1 624 out
+# the last three numbers raise the limit on problem size, which this larger case needs
+GROUP=1778489149994720752 bin/mix 7 4 1 90 2 2304 out 4 30 8000
 GROUP=4577437130874155934 bin/mix 8 2 2 40 1 288 out
 ```
 
