@@ -173,6 +173,31 @@
       }
     },
     {
+      "t": 6,
+      "b": 6,
+      "R": 2,
+      "words": 504,
+      "previous_best": 513,
+      "previous_best_credited_to": "Östergård and Hämäläinen (1997)",
+      "known_lower_bound": 290,
+      "file": "codes/6_6_2_504.txt",
+      "sha256": "6e6b08f1489fbe442efaa366a2872bbb4490d61891a93e8a8ba94d49872cc729",
+      "method": "prescribed symmetry",
+      "symmetry": {
+        "order": 24,
+        "generators": [
+          {
+            "moves_to": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "symbols": ["012", "012", "102", "012", "012", "102", "01", "01", "10", "10", "10", "01"]
+          },
+          {
+            "moves_to": [3, 2, 6, 4, 5, 1, 9, 11, 12, 8, 10, 7],
+            "symbols": ["012", "012", "012", "012", "012", "012", "01", "01", "01", "01", "01", "01"]
+          }
+        ]
+      }
+    },
+    {
       "t": 7,
       "b": 4,
       "R": 1,
