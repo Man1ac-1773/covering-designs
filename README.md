@@ -122,7 +122,7 @@ GROUP=1542308235403882022 bin/mix 5 4 3 40 1 21 out
 GROUP=3485636876050306548 bin/mix 5 5 1 40 1 624 out
 ```
 
-The search is random, so a run can stop slightly above the numbers in the tables. C(20,5,3) is the hardest: 3 of our 18 four-minute runs reached 130. For C(20,5,4), 4 of 5 one-minute runs reached 1060. For K(5,5,1), one of two 40-second runs reached 621 and the other stopped at 624.
+The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries.
 
 ## Note on AI
 
