@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these designs, please cite this repository."
-title: "New upper bounds for seven covering designs"
+message: "If you use these designs or codes, please cite this repository."
+title: "New upper bounds for covering designs and covering codes"
 type: dataset
 authors:
   - alias: Man1ac-1773
 repository-code: "https://github.com/Man1ac-1773/covering-designs"
 license: CC-BY-4.0
-date-released: 2026-12-31
+date-released: 2027-01-01

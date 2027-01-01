@@ -64,23 +64,7 @@
       "file": "designs/22_14_5_31.txt",
       "sha256": "c091b604c619b4fa6bd709dc7c1264eb90a23d8ccc065794aa199e8b4eae9d33",
       "method": "weighted points",
-      "class_sizes": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
+      "class_sizes": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
     },
     {
       "v": 33,
@@ -105,23 +89,62 @@
       "file": "designs/39_25_5_32.txt",
       "sha256": "bdfd9365c168a6d303d2e05c5c01f2f67dacfbfd246e52e4f3dcd8ba49b625fd",
       "method": "weighted points",
-      "class_sizes": [
-        4,
-        4,
-        3,
-        3,
-        3,
-        3,
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ]
+      "class_sizes": [4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2]
+    }
+  ],
+  "covering_codes_claim": "For each entry, file lists `words` words of t ternary digits followed by b binary digits such that every such word differs from at least one of them in at most R positions. Hence K(t,b,R) <= words.",
+  "covering_codes_previous_best_source": "Kéri, Tables for bounds on covering codes, https://old.sztaki.hu/~keri/codes/index.htm (last modified 2011-11-25), as read on 2027-01-01",
+  "covering_codes": [
+    {
+      "t": 2,
+      "b": 8,
+      "R": 1,
+      "words": 228,
+      "previous_best": 232,
+      "previous_best_credited_to": "Östergård and Hämäläinen (1997)",
+      "known_lower_bound": 187,
+      "file": "codes/2_8_1_228.txt",
+      "sha256": "f9f1875977f4beffb8f7d1fb63eee5346e0df8abec25a638a5f402f6651f19ca",
+      "method": "prescribed symmetry",
+      "symmetry": {
+        "order": 2,
+        "moves_to": [1, 2, 9, 5, 4, 10, 7, 8, 3, 6],
+        "symbols": ["012", "012", "10", "01", "01", "10", "10", "10", "10", "10"]
+      }
+    },
+    {
+      "t": 5,
+      "b": 4,
+      "R": 3,
+      "words": 20,
+      "previous_best": 21,
+      "previous_best_credited_to": "Östergård and Hämäläinen (1997)",
+      "known_lower_bound": 13,
+      "file": "codes/5_4_3_20.txt",
+      "sha256": "1ae066f08a5aee5f19180293a6bd30e93855495a704c47b3cfa15dea1c9e171b",
+      "method": "prescribed symmetry",
+      "symmetry": {
+        "order": 2,
+        "moves_to": [1, 3, 2, 5, 4, 7, 6, 9, 8],
+        "symbols": ["012", "012", "012", "012", "012", "01", "01", "01", "01"]
+      }
+    },
+    {
+      "t": 5,
+      "b": 5,
+      "R": 1,
+      "words": 621,
+      "previous_best": 624,
+      "previous_best_credited_to": "Bertolo, Östergård and Weakley (2004)",
+      "known_lower_bound": 509,
+      "file": "codes/5_5_1_621.txt",
+      "sha256": "069b82a16b7ef81a2459b1b4c91d603fd25f8487027f0a658178ba4d71e00106",
+      "method": "prescribed symmetry",
+      "symmetry": {
+        "order": 3,
+        "moves_to": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "symbols": ["120", "120", "201", "201", "201", "01", "01", "01", "01", "01"]
+      }
     }
   ]
 }

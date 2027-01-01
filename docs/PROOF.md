@@ -1,6 +1,8 @@
-# Proof of the seven bounds
+# Proof of the bounds
 
-## Statement
+The first part covers the seven designs. The three covering codes follow the same pattern and are at the end.
+
+## Statement for the designs
 
 Let C(v,k,t) be the smallest number of k-element subsets ("blocks") of a v-element set such that every t-element subset lies in at least one block. Then
 
@@ -38,7 +40,25 @@ That leaves "15 choose 5" = 3003 choices of classes to check, instead of 575,757
 
 Each of these designs is unchanged by a group of permutations, listed in `symmetries/`. If a t-subset is covered, so is each of its images under the group. It is therefore enough to check one t-subset from each orbit. `src/structure.py` confirms the symmetry and the group order. The two checkers do not use this shortcut.
 
+## The covering codes
+
+Let K(t,b,R) be the smallest number of words in a covering code of radius R on t ternary and b binary digits, as defined in the README. Then
+
+K(2,8,1) ≤ 228, K(5,4,3) ≤ 20, K(5,5,1) ≤ 621.
+
+As before, one valid code proves each bound. For each file in `codes/` it is enough to check that:
+
+1. it has exactly the stated number of lines, all different, and each line is t digits from 0 to 2 followed by b digits from 0 to 1;
+2. each of the 3^t × 2^b possible words differs from at least one line in at most R positions.
+
+There are only 2304, 3888 and 7776 possible words, and `verify_all.sh` checks them all. Again there are two checkers working in different ways:
+
+- `src/verify_code.py` starts from the codewords, changes one digit at a time up to R times, and confirms that every possible word is reached.
+- `src/verify_code2.cpp` goes through every possible word and compares it with the codewords until it finds one close enough.
+
+`test_checkers.sh` damages the codes in the same three ways as the designs, and both checkers reject every one. `src/code_symmetry.py` confirms the symmetries, but the proof does not depend on them.
+
 ## What is not claimed
 
-- **Optimality.** These are upper bounds only. The Schönheim lower bounds are 273, 116, 1028, 116, 19, 2750 and 19, in the order of the statement above, and stronger lower bounds may be known.
-- **Certain priority.** We looked for smaller published designs and found none, but such a search cannot be exhaustive. See the README for what was compared.
+- **Optimality.** These are upper bounds only. For the codes, the lower bounds in Kéri's tables are 187, 13 and 509, in the order above. For the designs, the Schönheim lower bounds are 273, 116, 1028, 116, 19, 2750 and 19, in the order of the first statement, and stronger lower bounds may be known.
+- **Certain priority.** We looked for smaller published designs and codes and found none, but such a search cannot be exhaustive. See the README for what was compared.
