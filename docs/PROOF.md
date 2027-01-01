@@ -1,12 +1,12 @@
 # Proof of the bounds
 
-The first part covers the seven designs. The three covering codes follow the same pattern and are at the end.
+The first part covers the eight designs. The four covering codes follow the same pattern and are at the end.
 
 ## Statement for the designs
 
 Let C(v,k,t) be the smallest number of k-element subsets ("blocks") of a v-element set such that every t-element subset lies in at least one block. Then
 
-C(15,5,4) ≤ 291, C(20,5,3) ≤ 130, C(20,5,4) ≤ 1060, C(22,8,4) ≤ 147, C(22,14,5) ≤ 31, C(33,6,4) ≤ 3248, C(39,25,5) ≤ 32.
+C(15,5,4) ≤ 291, C(18,7,6) ≤ 3208, C(20,5,3) ≤ 130, C(20,5,4) ≤ 1060, C(22,8,4) ≤ 147, C(22,14,5) ≤ 31, C(33,6,4) ≤ 3248, C(39,25,5) ≤ 32.
 
 ## What has to be shown
 
@@ -36,7 +36,7 @@ Split the points, in order, into 15 classes: sizes 2,2,2,2,2,2,2,1,1,1,1,1,1,1,1
 
 That leaves "15 choose 5" = 3003 choices of classes to check, instead of 575,757 subsets for v = 39. `src/structure.py` checks them.
 
-## A shorter check for the other five
+## A shorter check for the other six
 
 Each of these designs is unchanged by a group of permutations, listed in `symmetries/`. If a t-subset is covered, so is each of its images under the group. It is therefore enough to check one t-subset from each orbit. `src/structure.py` confirms the symmetry and the group order. The two checkers do not use this shortcut.
 
@@ -44,14 +44,14 @@ Each of these designs is unchanged by a group of permutations, listed in `symmet
 
 Let K(t,b,R) be the smallest number of words in a covering code of radius R on t ternary and b binary digits, as defined in the README. Then
 
-K(2,8,1) ≤ 228, K(5,4,3) ≤ 20, K(5,5,1) ≤ 621.
+K(2,8,1) ≤ 228, K(5,4,3) ≤ 20, K(5,5,1) ≤ 621, K(8,2,2) ≤ 285.
 
 As before, one valid code proves each bound. For each file in `codes/` it is enough to check that:
 
 1. it has exactly the stated number of lines, all different, and each line is t digits from 0 to 2 followed by b digits from 0 to 1;
 2. each of the 3^t × 2^b possible words differs from at least one line in at most R positions.
 
-There are only 2304, 3888 and 7776 possible words, and `verify_all.sh` checks them all. Again there are two checkers working in different ways:
+There are only 2304, 3888, 7776 and 26,244 possible words, and `verify_all.sh` checks them all. Again there are two checkers working in different ways:
 
 - `src/verify_code.py` starts from the codewords, changes one digit at a time up to R times, and confirms that every possible word is reached.
 - `src/verify_code2.cpp` goes through every possible word and compares it with the codewords until it finds one close enough.
@@ -60,5 +60,5 @@ There are only 2304, 3888 and 7776 possible words, and `verify_all.sh` checks th
 
 ## What is not claimed
 
-- **Optimality.** These are upper bounds only. For the codes, the lower bounds in Kéri's tables are 187, 13 and 509, in the order above. For the designs, the Schönheim lower bounds are 273, 116, 1028, 116, 19, 2750 and 19, in the order of the first statement, and stronger lower bounds may be known.
+- **Optimality.** These are upper bounds only. For the codes, the lower bounds in Kéri's tables are 187, 13, 509 and 167, in the order above. For the designs, the Schönheim lower bounds are 273, 2893, 116, 1028, 116, 19, 2750 and 19, in the order of the first statement, and stronger lower bounds may be known.
 - **Certain priority.** We looked for smaller published designs and codes and found none, but such a search cannot be exhaustive. See the README for what was compared.

@@ -16,6 +16,19 @@
       "symmetry_file": "symmetries/15_5_4.txt"
     },
     {
+      "v": 18,
+      "k": 7,
+      "t": 6,
+      "blocks": 3208,
+      "previous_best": 3228,
+      "schonheim_lower_bound": 2893,
+      "file": "designs/18_7_6_3208.txt",
+      "sha256": "dabe308726723ed9544f1a99c836eec17608ea877429026bfdcf26c054858149",
+      "method": "prescribed symmetry",
+      "group_order": 16,
+      "symmetry_file": "symmetries/18_7_6.txt"
+    },
+    {
       "v": 20,
       "k": 5,
       "t": 3,
@@ -144,6 +157,23 @@
         "order": 3,
         "moves_to": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
         "symbols": ["120", "120", "201", "201", "201", "01", "01", "01", "01", "01"]
+      }
+    },
+    {
+      "t": 8,
+      "b": 2,
+      "R": 2,
+      "words": 285,
+      "previous_best": 288,
+      "previous_best_credited_to": "Hämäläinen and Rankinen (1991)",
+      "known_lower_bound": 167,
+      "file": "codes/8_2_2_285.txt",
+      "sha256": "14c45aa944f538900704bbb2d684071eff04c7fdf683893d9da1aec795f86019",
+      "method": "prescribed symmetry",
+      "symmetry": {
+        "order": 15,
+        "moves_to": [7, 4, 3, 1, 5, 6, 8, 2, 9, 10],
+        "symbols": ["210", "021", "201", "102", "120", "012", "012", "210", "01", "01"]
       }
     }
   ]

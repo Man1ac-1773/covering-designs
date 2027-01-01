@@ -1,6 +1,6 @@
 # New upper bounds for covering designs and covering codes
 
-This repository contains seven covering designs and three mixed covering codes. Each is smaller than the best we could find published. All ten can be checked in a few seconds with `./verify_all.sh`.
+This repository contains eight covering designs and four mixed covering codes. Each was smaller than the best we could find published on the dates given below. All twelve can be checked in a few seconds with `./verify_all.sh`.
 
 These are upper bounds only. We do not claim that any of them is optimal.
 
@@ -11,6 +11,7 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 | Size | Blocks here | Previous best | Method |
 |---|---|---|---|
 | C(15,5,4) | **291** | 294 | Prescribed symmetry, order 3 |
+| C(18,7,6) | **3208** | 3228 | Prescribed symmetry, order 16 |
 | C(20,5,3) | **130** | 133 | Prescribed symmetry, order 5 |
 | C(20,5,4) | **1060** | 1061 | Prescribed symmetry, order 16 |
 | C(22,8,4) | **147** | 152 | Prescribed symmetry, order 12 |
@@ -18,7 +19,9 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 | C(33,6,4) | **3248** | 3310 | Prescribed symmetry, order 224 |
 | C(39,25,5) | **32** | 33 | Weighted points |
 
-"Previous best" is the value on the [Covering Repository](https://www.coveringrepository.com/) on 31 December 2026. For all except C(20,5,4) it equals the value in the final release of Dan Gordon's [La Jolla Covering Repository](https://doi.org/10.5281/zenodo.24119701). For C(20,5,4) that release has 1063.
+"Previous best" is the value on the [Covering Repository](https://www.coveringrepository.com/) on 31 December 2026. For all except C(18,7,6) and C(20,5,4) it equals the value in the final release of Dan Gordon's [La Jolla Covering Repository](https://doi.org/10.5281/zenodo.24119701). That release has 3246 for C(18,7,6) and 1063 for C(20,5,4).
+
+When we read the Covering Repository again on 1 January 2027, it listed 32 for C(39,25,5), equal to ours. The other seven values had not changed.
 
 ## Mixed covering codes
 
@@ -29,6 +32,7 @@ Take all words of t ternary digits (0, 1, 2) followed by b binary digits (0, 1).
 | K(2,8,1) | **228** | 232 | 187 | Östergård and Hämäläinen (1997) |
 | K(5,4,3) | **20** | 21 | 13 | Östergård and Hämäläinen (1997) |
 | K(5,5,1) | **621** | 624 | 509 | Bertolo, Östergård and Weakley (2004) |
+| K(8,2,2) | **285** | 288 | 167 | Hämäläinen and Rankinen (1991) |
 
 The previous bounds and credits are from [Kéri's tables](https://old.sztaki.hu/~keri/codes/index.htm), read on 1 January 2027. Those tables were last modified in November 2011.
 
@@ -42,7 +46,7 @@ cd covering-designs
 
 This takes a few seconds and needs only Python 3. If `g++` is installed, it also runs a second checker that works the opposite way round. The last line should be `ALL CHECKS THAT RAN PASSED`, with exit status 0. GitHub runs the same checks on every push.
 
-A valid design or code is itself the proof of an upper bound, so checking the ten files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
+A valid design or code is itself the proof of an upper bound, so checking the twelve files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
 
 ## Files
 
@@ -63,7 +67,7 @@ A valid design or code is itself the proof of an upper bound, so checking the te
 
 ## What we compared against
 
-For the designs, all on 31 December 2026:
+For the designs, on 31 December 2026, and for C(18,7,6) on 1 January 2027:
 
 - the full table of the Covering Repository, and its list of recent improvements;
 - the final La Jolla release;
@@ -74,13 +78,14 @@ For the codes, all on 1 January 2027:
 - [Kéri's tables](https://old.sztaki.hu/~keri/codes/index.htm);
 - public GitHub repositories of covering-code results that we could find, and web searches for newer papers.
 
-None had a design or code as small as these for the ten cases. We have not read the 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
+On those dates, none had a design or code as small as these for the twelve cases. We have not read the 1991, 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
 
 ## How they were found
 
 **Prescribed symmetry.** Choose a group of permutations of the points and require the design to be unchanged by all of them. Blocks then come in whole orbits, which makes the search much smaller. A weighted local search (`src/orbit.cpp`) picks the orbits. The groups are:
 
 - C(15,5,4): four 3-cycles rotating together, plus 3 fixed points.
+- C(18,7,6): two 8-cycles rotating together, extended by multiplication by 5 modulo 8 on both, plus 2 fixed points.
 - C(20,5,3): four 5-cycles rotating together.
 - C(20,5,4): two 8-cycles rotating together, extended by multiplication by 3 modulo 8 on both, plus 4 fixed points.
 - C(22,8,4): three 6-cycles rotating and reflecting together, plus 4 fixed points.
@@ -96,6 +101,7 @@ None had a design or code as small as these for the ten cases. We have not read 
 - K(5,4,3), order 2: swap coordinates 2 and 3, 4 and 5, 6 and 7, 8 and 9.
 - K(5,5,1), order 3: add 1 modulo 3 to coordinates 1 and 2, and add 2 modulo 3 to coordinates 3, 4 and 5.
 - K(2,8,1), order 2: swap coordinates 3 and 9, 4 and 5, 6 and 10, then flip coordinates 3, 6, 7, 8, 9 and 10.
+- K(8,2,2), order 15: move coordinates 1, 7, 8, 2 and 4 round in a 5-cycle and rename their digits, and add 1 or 2 modulo 3 to coordinates 3 and 5. Coordinates 6, 9 and 10 are unchanged. The exact renaming is in `results.json`.
 
 ## Run the search
 
@@ -107,6 +113,7 @@ g++ -O3 -march=native -std=c++17 -o bin/mix src/mix.cpp
 
 # v k t generators seconds seed output-folder
 bin/orbit 15 5 4 "$(cat symmetries/15_5_4.txt)" 60 1 out
+bin/orbit 18 7 6 "$(cat symmetries/18_7_6.txt)" 60 1 out
 bin/orbit 20 5 3 "$(cat symmetries/20_5_3.txt)" 240 1 out
 bin/orbit 20 5 4 "$(cat symmetries/20_5_4.txt)" 60 1 out
 bin/orbit 22 8 4 "$(cat symmetries/22_8_4.txt)" 60 1 out
@@ -120,9 +127,10 @@ bin/blob 39 25 5 4,4,3,3,3,3,3,2,2,2,2,2,2,2,2 60 1 32
 GROUP=4076159043110970438 bin/mix 2 8 1 40 1 232 out
 GROUP=1542308235403882022 bin/mix 5 4 3 40 1 21 out
 GROUP=3485636876050306548 bin/mix 5 5 1 40 1 624 out
+GROUP=4577437130874155934 bin/mix 8 2 2 40 1 288 out
 ```
 
-The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries.
+The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries. For C(18,7,6), short runs tend to stop at 3224 or higher, so reaching 3208 may take many.
 
 ## Note on AI
 
