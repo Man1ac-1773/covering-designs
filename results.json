@@ -3,6 +3,19 @@
   "previous_best_source": "https://www.coveringrepository.com/ as read on 2026-12-31",
   "designs": [
     {
+      "v": 14,
+      "k": 5,
+      "t": 4,
+      "blocks": 228,
+      "previous_best": 229,
+      "schonheim_lower_bound": 219,
+      "file": "designs/14_5_4_228.txt",
+      "sha256": "c24e185aede56c059d3773ab5533390da1eb831b1e60024c1907868465e20fb0",
+      "method": "prescribed symmetry",
+      "group_order": 3,
+      "symmetry_file": "symmetries/14_5_4.txt"
+    },
+    {
       "v": 15,
       "k": 5,
       "t": 4,

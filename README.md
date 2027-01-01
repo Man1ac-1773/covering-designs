@@ -1,6 +1,6 @@
 # New upper bounds for covering designs and covering codes
 
-This repository contains eight covering designs and four mixed covering codes. Each was smaller than the best we could find published on the dates given below. All twelve can be checked in a few seconds with `./verify_all.sh`.
+This repository contains nine covering designs and four mixed covering codes. Each was smaller than the best we could find published on the dates given below. All thirteen can be checked in a few seconds with `./verify_all.sh`.
 
 These are upper bounds only. We do not claim that any of them is optimal.
 
@@ -10,6 +10,7 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 
 | Size | Blocks here | Previous best | Method |
 |---|---|---|---|
+| C(14,5,4) | **228** | 229 | Prescribed symmetry, order 3 |
 | C(15,5,4) | **291** | 294 | Prescribed symmetry, order 3 |
 | C(18,7,6) | **3208** | 3228 | Prescribed symmetry, order 16 |
 | C(20,5,3) | **130** | 133 | Prescribed symmetry, order 5 |
@@ -21,7 +22,7 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 
 "Previous best" is the value on the [Covering Repository](https://www.coveringrepository.com/) on 31 December 2026. For all except C(18,7,6) and C(20,5,4) it equals the value in the final release of Dan Gordon's [La Jolla Covering Repository](https://doi.org/10.5281/zenodo.24119701). That release has 3246 for C(18,7,6) and 1063 for C(20,5,4).
 
-When we read the Covering Repository again on 1 January 2027, it listed 32 for C(39,25,5), equal to ours. The other seven values had not changed.
+When we read the Covering Repository again on 1 January 2027, it listed 32 for C(39,25,5), equal to ours. The other eight values had not changed.
 
 ## Mixed covering codes
 
@@ -46,7 +47,7 @@ cd covering-designs
 
 This takes a few seconds and needs only Python 3. If `g++` is installed, it also runs a second checker that works the opposite way round. The last line should be `ALL CHECKS THAT RAN PASSED`, with exit status 0. GitHub runs the same checks on every push.
 
-A valid design or code is itself the proof of an upper bound, so checking the twelve files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
+A valid design or code is itself the proof of an upper bound, so checking the thirteen files settles the claims, and the search code does not have to be trusted. [docs/PROOF.md](docs/PROOF.md) sets out the full argument, including a much shorter check for two of the designs.
 
 ## Files
 
@@ -67,7 +68,7 @@ A valid design or code is itself the proof of an upper bound, so checking the tw
 
 ## What we compared against
 
-For the designs, on 31 December 2026, and for C(18,7,6) on 1 January 2027:
+For the designs, on 31 December 2026, and for C(14,5,4) and C(18,7,6) on 1 January 2027:
 
 - the full table of the Covering Repository, and its list of recent improvements;
 - the final La Jolla release;
@@ -78,12 +79,13 @@ For the codes, all on 1 January 2027:
 - [Kéri's tables](https://old.sztaki.hu/~keri/codes/index.htm);
 - public GitHub repositories of covering-code results that we could find, and web searches for newer papers.
 
-On those dates, none had a design or code as small as these for the twelve cases. We have not read the 1991, 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
+On those dates, none had a design or code as small as these for the thirteen cases. We have not read the 1991, 1997 and 2004 papers themselves; we rely on Kéri's tables for their values. The search was not exhaustive: some very large files were not opened, nor was one deposit that appeared that day ([25539693](https://doi.org/10.5281/zenodo.25539693)), and unpublished work is invisible to us. If you know of an earlier or better result, please open an issue.
 
 ## How they were found
 
 **Prescribed symmetry.** Choose a group of permutations of the points and require the design to be unchanged by all of them. Blocks then come in whole orbits, which makes the search much smaller. A weighted local search (`src/orbit.cpp`) picks the orbits. The groups are:
 
+- C(14,5,4): three 3-cycles rotating together, plus 5 fixed points.
 - C(15,5,4): four 3-cycles rotating together, plus 3 fixed points.
 - C(18,7,6): two 8-cycles rotating together, extended by multiplication by 5 modulo 8 on both, plus 2 fixed points.
 - C(20,5,3): four 5-cycles rotating together.
@@ -112,6 +114,7 @@ g++ -O3 -march=native -std=c++17 -o bin/blob src/blob.cpp
 g++ -O3 -march=native -std=c++17 -o bin/mix src/mix.cpp
 
 # v k t generators seconds seed output-folder
+bin/orbit 14 5 4 "$(cat symmetries/14_5_4.txt)" 60 1 out
 bin/orbit 15 5 4 "$(cat symmetries/15_5_4.txt)" 60 1 out
 bin/orbit 18 7 6 "$(cat symmetries/18_7_6.txt)" 60 1 out
 bin/orbit 20 5 3 "$(cat symmetries/20_5_3.txt)" 240 1 out
