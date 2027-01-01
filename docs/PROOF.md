@@ -6,7 +6,7 @@ The first part covers the nine designs. The five covering codes follow the same 
 
 Let C(v,k,t) be the smallest number of k-element subsets ("blocks") of a v-element set such that every t-element subset lies in at least one block. Then
 
-C(14,5,4) ≤ 228, C(15,5,4) ≤ 291, C(18,7,6) ≤ 3208, C(20,5,3) ≤ 130, C(20,5,4) ≤ 1060, C(22,8,4) ≤ 147, C(22,14,5) ≤ 31, C(33,6,4) ≤ 3248, C(39,25,5) ≤ 32.
+C(14,5,4) ≤ 228, C(15,5,4) ≤ 291, C(18,7,6) ≤ 3204, C(20,5,3) ≤ 130, C(20,5,4) ≤ 1060, C(22,8,4) ≤ 147, C(22,14,5) ≤ 31, C(33,6,4) ≤ 3248, C(39,25,5) ≤ 32.
 
 ## What has to be shown
 

@@ -12,7 +12,7 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 |---|---|---|---|
 | C(14,5,4) | **228** | 229 | Prescribed symmetry, order 3 |
 | C(15,5,4) | **291** | 294 | Prescribed symmetry, order 3 |
-| C(18,7,6) | **3208** | 3228 | Prescribed symmetry, order 16 |
+| C(18,7,6) | **3204** | 3228 | Prescribed symmetry, order 16 |
 | C(20,5,3) | **130** | 133 | Prescribed symmetry, order 5 |
 | C(20,5,4) | **1060** | 1061 | Prescribed symmetry, order 16 |
 | C(22,8,4) | **147** | 152 | Prescribed symmetry, order 12 |
@@ -22,7 +22,7 @@ A (v,k,t) covering design is a list of k-element blocks drawn from v points such
 
 "Previous best" is the value on the [Covering Repository](https://www.coveringrepository.com/) on 31 December 2026. For all except C(18,7,6) and C(20,5,4) it equals the value in the final release of Dan Gordon's [La Jolla Covering Repository](https://doi.org/10.5281/zenodo.24119701). That release has 3246 for C(18,7,6) and 1063 for C(20,5,4).
 
-When we read the Covering Repository again on 1 January 2027, it listed 32 for C(39,25,5), equal to ours. The other eight values had not changed.
+When we read the Covering Repository again on 2 January 2027, it listed 32 for C(39,25,5), equal to ours. The other eight values had not changed.
 
 ## Mixed covering codes
 
@@ -69,7 +69,7 @@ A valid design or code is itself the proof of an upper bound, so checking the fo
 
 ## What we compared against
 
-For the designs, on 31 December 2026, and for C(14,5,4) and C(18,7,6) on 1 January 2027:
+For the designs, on 31 December 2026, and for C(14,5,4) and C(18,7,6) on 1 January 2027 (we read the full table again on 2 January):
 
 - the full table of the Covering Repository, and its list of recent improvements;
 - the final La Jolla release;
@@ -137,7 +137,7 @@ GROUP=1778489149994720752 bin/mix 7 4 1 90 2 2304 out 4 30 8000
 GROUP=4577437130874155934 bin/mix 8 2 2 40 1 288 out
 ```
 
-The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries. For C(18,7,6), short runs tend to stop at 3224 or higher, so reaching 3208 may take many.
+The search is random, so a run can stop slightly above the numbers in the tables. If it does, try another seed or a longer time limit. C(20,5,3), C(20,5,4) and K(5,5,1) are the most likely to need several tries. For C(18,7,6), short runs tend to stop at 3224 or higher, so reaching 3204 may take many.
 
 ## Note on AI
 
